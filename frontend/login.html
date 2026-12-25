@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login – WaitLess</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/waitless-mark.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+  <link rel="stylesheet" href="assets/css/auth.css" />
+</head>
+<body class="wl-auth-page">
+  <a class="skip-link" href="#loginForm">Skip to login form</a>
+
+  <header>
+    <nav class="navbar wl-navbar" aria-label="Authentication navigation">
+      <div class="container">
+        <a class="wl-brand" href="index.html">
+          <img src="assets/images/waitless-mark.svg" alt="" width="34" height="34" />
+          <span>WaitLess<span class="wl-brand-dot">.</span></span>
+        </a>
+        <div class="d-flex align-items-center gap-2">
+          <a href="index.html" class="btn-wl-ghost btn-wl-sm"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back Home</a>
+          <a href="register.html" class="btn-wl-secondary btn-wl-sm">Register</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wl-auth-main">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-xl-10">
+          <div class="wl-auth-shell row g-0">
+            <!-- Left Aside -->
+            <div class="col-lg-5 wl-auth-aside">
+              <div>
+                <span class="wl-eyebrow wl-eyebrow-cyan mb-3">Welcome Back</span>
+                <h1 class="h2 mb-3">Manage Appointments Without the Wait</h1>
+                <p class="text-secondary-wl">
+                  Access your upcoming appointments, active digital tokens, and queue progress from one clean dashboard.
+                </p>
+              </div>
+              <div class="wl-card-subtle mt-4">
+                <div class="small fw-semibold text-white mb-2">
+                  <i class="bi bi-shield-check text-info me-1" aria-hidden="true"></i> Secure Authentication
+                </div>
+                <p class="small text-muted-wl mb-0">
+                  Credentials are verified directly against the WaitLess backend using bcrypt hashing and signed JWT session tokens.
+                </p>
+              </div>
+            </div>
+
+            <!-- Right Form Panel -->
+            <div class="col-lg-7 wl-auth-form-panel">
+              <div class="mb-4">
+                <h2 class="h3 mb-1">Sign in to WaitLess</h2>
+                <p class="text-muted-wl mb-0">Enter your email or phone number and password.</p>
+              </div>
+
+              <div id="loginFeedback" class="wl-alert wl-alert-info mb-3" hidden></div>
+
+              <form id="loginForm" novalidate>
+                <div class="mb-3">
+                  <label for="loginIdentifier" class="wl-form-label">Email or Phone Number</label>
+                  <div class="wl-input-group">
+                    <i class="bi bi-person wl-input-icon" aria-hidden="true"></i>
+                    <input
+                      type="text"
+                      id="loginIdentifier"
+                      name="identifier"
+                      class="wl-input has-icon"
+                      placeholder="you@example.com or +1 555 0100"
+                      autocomplete="username"
+                      required
+                    />
+                  </div>
+                  <div id="loginIdentifierError" class="wl-field-error" role="alert"></div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="loginPassword" class="wl-form-label">Password</label>
+                  <div class="wl-input-group">
+                    <i class="bi bi-lock wl-input-icon" aria-hidden="true"></i>
+                    <input
+                      type="password"
+                      id="loginPassword"
+                      name="password"
+                      class="wl-input has-icon has-action"
+                      placeholder="Enter your password"
+                      autocomplete="current-password"
+                      required
+                    />
+                    <button
+                      type="button"
+                      class="wl-input-action"
+                      data-toggle-password="loginPassword"
+                      aria-label="Show password"
+                      aria-pressed="false"
+                    >
+                      <i class="bi bi-eye" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                  <div id="loginPasswordError" class="wl-field-error" role="alert"></div>
+                </div>
+
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+                  <div class="form-check wl-check">
+                    <input class="form-check-input" type="checkbox" id="rememberMe" checked />
+                    <label class="form-check-label" for="rememberMe">Remember my session on this device</label>
+                  </div>
+                  <a href="#forgotPassword" class="small fw-semibold" data-bs-toggle="modal" data-bs-target="#forgotPasswordModal">
+                    Forgot password?
+                  </a>
+                </div>
+
+                <button type="submit" class="btn-wl-primary w-100 btn-wl-lg">
+                  <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i> Login
+                </button>
+              </form>
+
+              <div class="wl-divider">Preview Role Interfaces</div>
+              <div class="d-flex flex-wrap justify-content-center gap-2 mb-3">
+                <a href="dashboard.html" class="wl-chip">Customer</a>
+                <a href="organization-dashboard.html" class="wl-chip">Owner</a>
+                <a href="staff-dashboard.html" class="wl-chip">Staff</a>
+                <a href="admin-dashboard.html" class="wl-chip">Admin</a>
+              </div>
+
+              <p class="text-center text-muted-wl small mb-0">
+                Don't have an account yet? <a href="register.html" class="fw-semibold">Create an account</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Forgot Password Placeholder Modal -->
+  <div class="modal fade wl-modal" id="forgotPasswordModal" tabindex="-1" aria-labelledby="forgotModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="forgotModalTitle">Password Reset</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="text-secondary-wl mb-0">
+            Password reset email delivery is not configured yet. Please contact an administrator if you need help resetting your password.
+          </p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-wl-secondary btn-wl-sm" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/auth.js"></script>
+</body>
+</html>

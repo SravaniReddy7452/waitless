@@ -1,0 +1,78 @@
+/* ============================================================================
+   WAITLESS – AUTHENTICATION PAGES (login.html & register.html)
+   ============================================================================ */
+
+.wl-auth-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.wl-auth-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 2.5rem 0 3.5rem;
+}
+
+.wl-auth-shell {
+  background: var(--wl-bg-surface);
+  border: 1px solid var(--wl-border-strong);
+  border-radius: var(--wl-radius-xl);
+  overflow: hidden;
+  box-shadow: var(--wl-shadow-lg);
+  backdrop-filter: blur(18px);
+}
+
+.wl-auth-aside {
+  background: linear-gradient(155deg, rgba(124, 58, 237, 0.28) 0%, rgba(19, 14, 43, 0.94) 60%, rgba(6, 182, 212, 0.2) 100%);
+  border-right: 1px solid var(--wl-border);
+  padding: 2.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.wl-auth-form-panel {
+  padding: clamp(1.75rem, 4vw, 3rem);
+}
+
+.wl-password-meter {
+  height: 5px;
+  border-radius: var(--wl-radius-pill);
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  margin-top: 0.5rem;
+}
+
+.wl-password-meter-bar {
+  height: 100%;
+  width: 0%;
+  border-radius: var(--wl-radius-pill);
+  transition: width 240ms ease, background-color 240ms ease;
+}
+
+.wl-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--wl-text-muted);
+  font-size: 0.85rem;
+  margin: 1.5rem 0;
+}
+
+.wl-divider::before,
+.wl-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--wl-border);
+}
+
+@media (max-width: 991.98px) {
+  .wl-auth-aside {
+    border-right: none;
+    border-bottom: 1px solid var(--wl-border);
+    padding: 2rem;
+  }
+}

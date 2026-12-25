@@ -1,0 +1,39 @@
+{
+  "name": "waitless",
+  "version": "1.0.0",
+  "description": "WaitLess - Smart Queue and Appointment Management System",
+  "main": "backend/src/server.js",
+  "type": "commonjs",
+  "private": true,
+  "scripts": {
+    "start": "node backend/src/server.js",
+    "dev": "nodemon backend/src/server.js",
+    "seed": "node backend/src/seed.js"
+  },
+  "keywords": [
+    "waitless",
+    "queue-management",
+    "appointment-booking",
+    "express",
+    "mongodb",
+    "mongoose"
+  ],
+  "author": "",
+  "license": "ISC",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "helmet": "^9.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.6",
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

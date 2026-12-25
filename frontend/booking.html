@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Appointment – WaitLess</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/waitless-mark.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+  <link rel="stylesheet" href="assets/css/booking.css" />
+</head>
+<body>
+  <a class="skip-link" href="#bookingForm">Skip to booking form</a>
+
+  <header>
+    <nav class="navbar navbar-expand-lg wl-navbar sticky-top" aria-label="Primary navigation">
+      <div class="container">
+        <a class="wl-brand" href="index.html">
+          <img src="assets/images/waitless-mark.svg" alt="" width="34" height="34" />
+          <span>WaitLess<span class="wl-brand-dot">.</span></span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+          <i class="bi bi-list fs-4" aria-hidden="true"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link active" href="booking.html">Book</a></li>
+            <li class="nav-item"><a class="nav-link" href="queue.html">Queue</a></li>
+            <li class="nav-item"><a class="nav-link" href="appointment-history.html">History</a></li>
+          </ul>
+          <div id="navAuthActions" class="d-flex gap-2">
+            <a href="login.html" class="btn-wl-secondary btn-wl-sm">Login</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="py-5">
+    <div class="container">
+      <div class="mb-4">
+        <span class="wl-eyebrow wl-eyebrow-cyan">Live Slot Booking</span>
+        <h1 class="h2 mb-2">Book an Appointment</h1>
+        <p class="text-muted-wl mb-0">Select a service and time slot to reserve your place and generate a live digital token.</p>
+      </div>
+
+      <div class="wl-stepper" aria-label="Booking progress steps">
+        <span class="wl-step-pill is-active" data-step-pill="1"><span class="wl-step-idx">1</span>Organization</span>
+        <span class="wl-step-pill" data-step-pill="2"><span class="wl-step-idx">2</span>Department</span>
+        <span class="wl-step-pill" data-step-pill="3"><span class="wl-step-idx">3</span>Service</span>
+        <span class="wl-step-pill" data-step-pill="4"><span class="wl-step-idx">4</span>Date</span>
+        <span class="wl-step-pill" data-step-pill="5"><span class="wl-step-idx">5</span>Time Slot</span>
+      </div>
+
+      <form id="bookingForm" novalidate>
+        <div class="row g-4">
+          <div class="col-lg-8">
+            <div class="wl-card d-grid gap-4">
+              <div>
+                <label for="bookOrg" class="wl-form-label">1. Select Organization</label>
+                <select id="bookOrg" class="wl-select" required>
+                  <option value="">Loading approved organizations…</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="bookDept" class="wl-form-label">2. Select Department</label>
+                <select id="bookDept" class="wl-select" disabled required>
+                  <option value="">Select organization first</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="bookService" class="wl-form-label">3. Select Service</label>
+                <select id="bookService" class="wl-select" disabled required>
+                  <option value="">Select department first</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="bookDate" class="wl-form-label">4. Select Date</label>
+                <input type="date" id="bookDate" class="wl-input" required />
+              </div>
+
+              <div>
+                <div class="wl-form-label">5. Available Time Slots (Live Capacity)</div>
+                <input type="hidden" id="bookSlot" value="" />
+                <div id="bookingSlotGrid" class="wl-slot-grid" role="group" aria-label="Available time slots">
+                  <div class="small text-muted-wl">Select a service and date to load available time slots.</div>
+                </div>
+              </div>
+
+              <div>
+                <label for="bookNotes" class="wl-form-label">Notes (Optional)</label>
+                <textarea id="bookNotes" class="wl-textarea" rows="2" placeholder="Optional visit notes for staff…"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <aside class="wl-card wl-summary-sticky" aria-labelledby="summaryHeading">
+              <h2 id="summaryHeading" class="h5 mb-3">Booking Summary</h2>
+              <div class="mb-3">
+                <div class="wl-summary-row">
+                  <span class="text-muted-wl">Organization</span>
+                  <span id="summaryOrg" class="text-white text-end fw-semibold">Not selected</span>
+                </div>
+                <div class="wl-summary-row">
+                  <span class="text-muted-wl">Department</span>
+                  <span id="summaryDept" class="text-white text-end">Not selected</span>
+                </div>
+                <div class="wl-summary-row">
+                  <span class="text-muted-wl">Service</span>
+                  <span id="summaryService" class="text-white text-end">Not selected</span>
+                </div>
+                <div class="wl-summary-row">
+                  <span class="text-muted-wl">Date</span>
+                  <span id="summaryDate" class="text-white text-end font-mono-wl">Not selected</span>
+                </div>
+                <div class="wl-summary-row">
+                  <span class="text-muted-wl">Time Slot</span>
+                  <span id="summarySlot" class="text-info text-end font-mono-wl fw-bold">Not selected</span>
+                </div>
+              </div>
+
+              <div id="bookingFeedback" class="wl-alert wl-alert-info mb-3" hidden></div>
+
+              <button type="submit" class="btn-wl-primary w-100 btn-wl-lg mb-2">
+                <i class="bi bi-check2-circle" aria-hidden="true"></i> Confirm Booking
+              </button>
+              <a href="dashboard.html" class="btn-wl-secondary w-100 btn-wl-sm">Back to Dashboard</a>
+            </aside>
+          </div>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/booking.js"></script>
+</body>
+</html>

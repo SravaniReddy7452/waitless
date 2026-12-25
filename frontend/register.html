@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account – WaitLess</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/waitless-mark.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+  <link rel="stylesheet" href="assets/css/auth.css" />
+</head>
+<body class="wl-auth-page">
+  <a class="skip-link" href="#registerForm">Skip to registration form</a>
+
+  <header>
+    <nav class="navbar wl-navbar" aria-label="Authentication navigation">
+      <div class="container">
+        <a class="wl-brand" href="index.html">
+          <img src="assets/images/waitless-mark.svg" alt="" width="34" height="34" />
+          <span>WaitLess<span class="wl-brand-dot">.</span></span>
+        </a>
+        <div class="d-flex align-items-center gap-2">
+          <a href="index.html" class="btn-wl-ghost btn-wl-sm"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back Home</a>
+          <a href="login.html" class="btn-wl-secondary btn-wl-sm">Login</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wl-auth-main">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-xl-10">
+          <div class="wl-auth-shell row g-0">
+            <!-- Left Aside -->
+            <div class="col-lg-5 wl-auth-aside">
+              <div>
+                <span class="wl-eyebrow mb-3">Get Started</span>
+                <h1 class="h2 mb-3">Create Your WaitLess Account</h1>
+                <p class="text-secondary-wl mb-4">
+                  Prepare to book appointments faster, hold digital tokens, and spend less time waiting in lines.
+                </p>
+                <ul class="wl-check-list">
+                  <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Book at supported clinics, banks &amp; offices</span></li>
+                  <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Instant digital token visibility</span></li>
+                  <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Track upcoming &amp; past appointments</span></li>
+                </ul>
+              </div>
+              <div class="wl-card-subtle mt-4">
+                <div class="small fw-semibold text-white mb-2">
+                  <i class="bi bi-shield-lock text-info me-1" aria-hidden="true"></i> Live Account Creation
+                </div>
+                <p class="small text-muted-wl mb-0">
+                  Your account is stored securely in MongoDB with bcrypt-hashed passwords and role-based JWT access control.
+                </p>
+              </div>
+            </div>
+
+            <!-- Right Form Panel -->
+            <div class="col-lg-7 wl-auth-form-panel">
+              <div class="mb-4">
+                <h2 class="h3 mb-1">Register</h2>
+                <p class="text-muted-wl mb-0">Fill in your details below to create your WaitLess account.</p>
+              </div>
+
+              <div id="registerFeedback" class="wl-alert wl-alert-info mb-3" hidden></div>
+
+              <form id="registerForm" novalidate>
+                <div class="mb-3">
+                  <label for="registerName" class="wl-form-label">Full Name</label>
+                  <div class="wl-input-group">
+                    <i class="bi bi-person wl-input-icon" aria-hidden="true"></i>
+                    <input type="text" id="registerName" name="fullName" class="wl-input has-icon" placeholder="Your full name" autocomplete="name" required />
+                  </div>
+                  <div id="registerNameError" class="wl-field-error" role="alert"></div>
+                </div>
+
+                <div class="row g-3 mb-3">
+                  <div class="col-md-6">
+                    <label for="registerEmail" class="wl-form-label">Email Address</label>
+                    <div class="wl-input-group">
+                      <i class="bi bi-envelope wl-input-icon" aria-hidden="true"></i>
+                      <input type="email" id="registerEmail" name="email" class="wl-input has-icon" placeholder="you@example.com" autocomplete="email" required />
+                    </div>
+                    <div id="registerEmailError" class="wl-field-error" role="alert"></div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="registerPhone" class="wl-form-label">Phone Number</label>
+                    <div class="wl-input-group">
+                      <i class="bi bi-telephone wl-input-icon" aria-hidden="true"></i>
+                      <input type="tel" id="registerPhone" name="phone" class="wl-input has-icon" placeholder="+1 555 0100" autocomplete="tel" required />
+                    </div>
+                    <div id="registerPhoneError" class="wl-field-error" role="alert"></div>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="registerRole" class="wl-form-label">Account Type</label>
+                  <select id="registerRole" name="role" class="wl-select">
+                    <option value="customer">Customer (Book appointments &amp; track tokens)</option>
+                    <option value="owner">Organization Owner (Manage clinics, banks, offices &amp; queues)</option>
+                  </select>
+                </div>
+
+                <div class="mb-3">
+                  <label for="registerPassword" class="wl-form-label">Password</label>
+                  <div class="wl-input-group">
+                    <i class="bi bi-lock wl-input-icon" aria-hidden="true"></i>
+                    <input type="password" id="registerPassword" name="password" class="wl-input has-icon has-action" placeholder="At least 8 characters" autocomplete="new-password" required />
+                    <button type="button" class="wl-input-action" data-toggle-password="registerPassword" aria-label="Show password" aria-pressed="false">
+                      <i class="bi bi-eye" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                  <div class="wl-password-meter" aria-hidden="true">
+                    <div id="passwordStrengthBar" class="wl-password-meter-bar"></div>
+                  </div>
+                  <div id="passwordStrengthText" class="small text-muted-wl mt-1">Use at least 8 characters with letters and numbers.</div>
+                  <div id="registerPasswordError" class="wl-field-error" role="alert"></div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="registerConfirmPassword" class="wl-form-label">Confirm Password</label>
+                  <div class="wl-input-group">
+                    <i class="bi bi-lock-fill wl-input-icon" aria-hidden="true"></i>
+                    <input type="password" id="registerConfirmPassword" name="confirmPassword" class="wl-input has-icon has-action" placeholder="Re-enter your password" autocomplete="new-password" required />
+                    <button type="button" class="wl-input-action" data-toggle-password="registerConfirmPassword" aria-label="Show password" aria-pressed="false">
+                      <i class="bi bi-eye" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                  <div id="registerConfirmPasswordError" class="wl-field-error" role="alert"></div>
+                </div>
+
+                <div class="mb-4">
+                  <div class="form-check wl-check">
+                    <input class="form-check-input" type="checkbox" id="registerTerms" required />
+                    <label class="form-check-label" for="registerTerms">
+                      I agree to the <a href="#terms" data-bs-toggle="modal" data-bs-target="#termsModal">Terms &amp; Conditions</a> and <a href="#privacy" data-info-toast="Privacy Policy placeholder — legal text will be added before production release.">Privacy Policy</a>.
+                    </label>
+                  </div>
+                  <div id="registerTermsError" class="wl-field-error" role="alert"></div>
+                </div>
+
+                <button type="submit" class="btn-wl-primary w-100 btn-wl-lg">
+                  <i class="bi bi-person-plus" aria-hidden="true"></i> Register
+                </button>
+              </form>
+
+              <p class="text-center text-muted-wl small mt-4 mb-0">
+                Already have an account? <a href="login.html" class="fw-semibold">Login here</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Terms Modal Placeholder -->
+  <div class="modal fade wl-modal" id="termsModal" tabindex="-1" aria-labelledby="termsModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="termsModalTitle">Terms &amp; Conditions (Placeholder)</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="text-secondary-wl mb-0">
+            This is a placeholder for the official WaitLess Terms and Conditions document. Final legal terms covering appointment policies, notifications, and privacy will be added before production deployment.
+          </p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-wl-secondary btn-wl-sm" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/auth.js"></script>
+</body>
+</html>

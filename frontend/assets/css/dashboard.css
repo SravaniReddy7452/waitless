@@ -1,0 +1,321 @@
+/* ============================================================================
+   WAITLESS – SHARED DASHBOARD, PROFILE & HISTORY LAYOUT
+   Used by: dashboard.html, organization-dashboard.html, staff-dashboard.html,
+            admin-dashboard.html, profile.html, appointment-history.html
+   ============================================================================ */
+
+.wl-app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.wl-sidebar {
+  width: 264px;
+  flex-shrink: 0;
+  background: rgba(8, 12, 26, 0.94);
+  border-right: 1px solid var(--wl-border);
+  display: flex;
+  flex-direction: column;
+  padding: 1.35rem 1rem;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 1040;
+  transition: transform var(--wl-transition);
+}
+
+.wl-sidebar-brand {
+  padding: 0.25rem 0.65rem 1.25rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.wl-sidebar-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--wl-text-dim);
+  padding: 0.75rem 0.75rem 0.35rem;
+}
+
+.wl-sidebar-nav {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.wl-sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--wl-radius-sm);
+  color: var(--wl-text-secondary);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: background var(--wl-transition), color var(--wl-transition), border-color var(--wl-transition);
+  border: 1px solid transparent;
+}
+
+.wl-sidebar-link i {
+  font-size: 1.05rem;
+  width: 20px;
+  text-align: center;
+  color: var(--wl-text-muted);
+}
+
+.wl-sidebar-link:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--wl-text-primary);
+}
+
+.wl-sidebar-link:hover i {
+  color: var(--wl-cyan-light);
+}
+
+.wl-sidebar-link.active {
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.24), rgba(6, 182, 212, 0.12));
+  border-color: rgba(167, 139, 250, 0.34);
+  color: #ffffff;
+}
+
+.wl-sidebar-link.active i {
+  color: var(--wl-cyan-light);
+}
+
+.wl-sidebar-footer {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.wl-sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 20, 0.68);
+  z-index: 1035;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--wl-transition);
+}
+
+.wl-sidebar-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Main App Area */
+.wl-app-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.wl-topbar {
+  min-height: 70px;
+  padding: 0.75rem 1.75rem;
+  background: rgba(8, 12, 26, 0.72);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--wl-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+
+.wl-app-content {
+  padding: 1.75rem;
+  flex: 1;
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* KPI Stat Tile */
+.wl-kpi-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.35rem;
+}
+
+.wl-kpi-label {
+  font-size: 0.85rem;
+  color: var(--wl-text-muted);
+  margin-bottom: 0.35rem;
+}
+
+.wl-kpi-value {
+  font-family: var(--wl-font-heading);
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--wl-text-primary);
+  line-height: 1.1;
+}
+
+.wl-kpi-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--wl-radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  margin-bottom: 0;
+}
+
+/* Filter Chips */
+.wl-chip {
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--wl-radius-pill);
+  font-size: 0.85rem;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--wl-border);
+  color: var(--wl-text-secondary);
+  cursor: pointer;
+  transition: all var(--wl-transition);
+}
+
+.wl-chip:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--wl-text-primary);
+}
+
+.wl-chip.active {
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.34), rgba(6, 182, 212, 0.22));
+  border-color: rgba(103, 232, 249, 0.45);
+  color: #ffffff;
+}
+
+/* Tables */
+.wl-table-wrap {
+  overflow-x: auto;
+  border-radius: var(--wl-radius-md);
+  border: 1px solid var(--wl-border);
+}
+
+.wl-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--wl-text-secondary);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.wl-table thead th {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--wl-text-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--wl-border);
+  white-space: nowrap;
+}
+
+.wl-table tbody td {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+  vertical-align: middle;
+}
+
+.wl-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.wl-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* Chart Container */
+.wl-chart-box {
+  position: relative;
+  height: 270px;
+  width: 100%;
+}
+
+/* Active Token Highlight Card */
+.wl-token-banner {
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.28) 0%, rgba(19, 14, 43, 0.92) 55%, rgba(6, 182, 212, 0.2) 100%);
+  border: 1px solid rgba(103, 232, 249, 0.34);
+  border-radius: var(--wl-radius-lg);
+  padding: 1.5rem;
+}
+
+/* Staff Action Buttons Grid */
+.wl-action-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.75rem;
+}
+
+/* Notification List Item */
+.wl-notif-item {
+  display: flex;
+  gap: 0.8rem;
+  padding: 0.85rem;
+  border-radius: var(--wl-radius-sm);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+.wl-notif-item.is-unread {
+  border-color: rgba(103, 232, 249, 0.32);
+  background: rgba(6, 182, 212, 0.08);
+}
+
+/* Nav Tabs */
+.wl-tabs .nav-link {
+  color: var(--wl-text-muted);
+  border: 1px solid transparent;
+  border-radius: var(--wl-radius-sm);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.55rem 1rem;
+}
+
+.wl-tabs .nav-link:hover {
+  color: var(--wl-text-primary);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.wl-tabs .nav-link.active {
+  color: #ffffff;
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.32), rgba(6, 182, 212, 0.2));
+  border-color: rgba(167, 139, 250, 0.38);
+}
+
+/* Mobile Sidebar Drawer */
+@media (max-width: 991.98px) {
+  .wl-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    transform: translateX(-100%);
+    box-shadow: var(--wl-shadow-lg);
+  }
+
+  .wl-sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .wl-topbar {
+    padding: 0.75rem 1rem;
+  }
+
+  .wl-app-content {
+    padding: 1.25rem 1rem;
+  }
+}

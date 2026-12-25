@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Appointment History – WaitLess</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/waitless-mark.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+  <link rel="stylesheet" href="assets/css/dashboard.css" />
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to appointment history</a>
+
+  <div class="wl-app-shell">
+    <aside id="wlSidebar" class="wl-sidebar" aria-label="Customer navigation">
+      <div class="wl-sidebar-brand d-flex align-items-center justify-content-between">
+        <a class="wl-brand" href="index.html">
+          <img src="assets/images/waitless-mark.svg" alt="" width="32" height="32" />
+          <span>WaitLess<span class="wl-brand-dot">.</span></span>
+        </a>
+        <button id="wlSidebarClose" class="btn-wl-ghost btn-wl-sm d-lg-none p-1" type="button" aria-label="Close sidebar">
+          <i class="bi bi-x-lg" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="wl-sidebar-label">Customer</div>
+      <ul class="wl-sidebar-nav">
+        <li><a class="wl-sidebar-link" href="dashboard.html"><i class="bi bi-grid" aria-hidden="true"></i>Dashboard</a></li>
+        <li><a class="wl-sidebar-link" href="booking.html"><i class="bi bi-calendar-plus" aria-hidden="true"></i>Book Appointment</a></li>
+        <li><a class="wl-sidebar-link" href="queue.html"><i class="bi bi-ticket-perforated" aria-hidden="true"></i>Queue Tracking</a></li>
+        <li><a class="wl-sidebar-link active" href="appointment-history.html"><i class="bi bi-clock-history" aria-hidden="true"></i>Appointment History</a></li>
+        <li><a class="wl-sidebar-link" href="profile.html"><i class="bi bi-person-circle" aria-hidden="true"></i>Profile</a></li>
+      </ul>
+      <div class="wl-sidebar-footer d-grid gap-1">
+        <a class="wl-sidebar-link" href="index.html"><i class="bi bi-house" aria-hidden="true"></i>Back to Home</a>
+        <button type="button" class="wl-sidebar-link w-100 border-0 bg-transparent text-start" data-logout><i class="bi bi-box-arrow-right" aria-hidden="true"></i>Logout</button>
+      </div>
+    </aside>
+    <div id="wlSidebarBackdrop" class="wl-sidebar-backdrop" aria-hidden="true"></div>
+
+    <div class="wl-app-main">
+      <header class="wl-topbar">
+        <div class="d-flex align-items-center gap-3">
+          <button id="wlSidebarToggle" class="btn-wl-secondary btn-wl-sm d-lg-none" type="button" aria-label="Open menu" aria-expanded="false">
+            <i class="bi bi-list fs-5" aria-hidden="true"></i>
+          </button>
+          <div>
+            <h1 class="h5 mb-0">Appointment History</h1>
+            <div class="small text-muted-wl">Your live booking records from MongoDB</div>
+          </div>
+        </div>
+        <a href="booking.html" class="btn-wl-primary btn-wl-sm"><i class="bi bi-calendar-plus" aria-hidden="true"></i><span class="d-none d-sm-inline">New Booking</span></a>
+      </header>
+
+      <main id="mainContent" class="wl-app-content">
+        <section class="wl-card">
+          <div class="row g-3 align-items-center mb-4">
+            <div class="col-lg-5">
+              <div class="wl-input-group">
+                <i class="bi bi-search wl-input-icon" aria-hidden="true"></i>
+                <label for="historySearch" class="visually-hidden">Search appointments</label>
+                <input id="historySearch" type="search" class="wl-input has-icon" placeholder="Search by organization, service, date, or token…" />
+              </div>
+            </div>
+            <div class="col-lg-7 d-flex flex-wrap gap-2 justify-content-lg-end" role="group" aria-label="Filter by status">
+              <button type="button" class="wl-chip active" data-status-filter="all" aria-pressed="true">All</button>
+              <button type="button" class="wl-chip" data-status-filter="upcoming" aria-pressed="false">Upcoming</button>
+              <button type="button" class="wl-chip" data-status-filter="completed" aria-pressed="false">Completed</button>
+              <button type="button" class="wl-chip" data-status-filter="cancelled" aria-pressed="false">Cancelled</button>
+            </div>
+          </div>
+
+          <div id="historyCountLabel" class="small text-muted-wl mb-2"></div>
+
+          <div class="wl-table-wrap">
+            <table class="wl-table">
+              <thead>
+                <tr>
+                  <th scope="col">Organization</th>
+                  <th scope="col">Service</th>
+                  <th scope="col">Date</th>
+                  <th scope="col">Time</th>
+                  <th scope="col">Token</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody id="historyTableBody">
+                <tr><td colspan="7" class="text-center text-muted-wl py-4">Loading…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+  <script src="assets/js/history.js"></script>
+</body>
+</html>

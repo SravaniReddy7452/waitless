@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" role="img" aria-label="WaitLess logo">
+  <defs>
+    <linearGradient id="wlGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7c3aed" />
+      <stop offset="55%" stop-color="#6366f1" />
+      <stop offset="100%" stop-color="#06b6d4" />
+    </linearGradient>
+  </defs>
+  <rect width="40" height="40" rx="11" fill="url(#wlGrad)" />
+  <path d="M10.5 13.5L15.2 26.5L20 16.5L24.8 26.5L29.5 13.5" stroke="#ffffff" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="30" cy="11.5" r="2.75" fill="#67e8f9" />
+</svg>

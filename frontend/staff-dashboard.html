@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Staff Dashboard – WaitLess</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/waitless-mark.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+  <link rel="stylesheet" href="assets/css/dashboard.css" />
+</head>
+<body>
+  <a class="skip-link" href="#staffMainContent">Skip to staff queue panel</a>
+
+  <div class="wl-app-shell">
+    <aside id="wlSidebar" class="wl-sidebar" aria-label="Staff navigation">
+      <div class="wl-sidebar-brand d-flex align-items-center justify-content-between">
+        <a class="wl-brand" href="index.html">
+          <img src="assets/images/waitless-mark.svg" alt="" width="32" height="32" />
+          <span>WaitLess<span class="wl-brand-dot">.</span></span>
+        </a>
+        <button id="wlSidebarClose" class="btn-wl-ghost btn-wl-sm d-lg-none p-1" type="button" aria-label="Close sidebar">
+          <i class="bi bi-x-lg" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="wl-sidebar-label">Staff Desk</div>
+      <ul class="wl-sidebar-nav">
+        <li><a class="wl-sidebar-link active" href="staff-dashboard.html"><i class="bi bi-display" aria-hidden="true"></i>Queue Control</a></li>
+        <li><a class="wl-sidebar-link" href="#waitingQueue"><i class="bi bi-people" aria-hidden="true"></i>Waiting Queue</a></li>
+        <li><a class="wl-sidebar-link" href="#todaysList"><i class="bi bi-calendar-day" aria-hidden="true"></i>Today's Appointments</a></li>
+        <li><a class="wl-sidebar-link" href="profile.html"><i class="bi bi-person-circle" aria-hidden="true"></i>My Profile</a></li>
+      </ul>
+      <div class="wl-sidebar-footer d-grid gap-1">
+        <a class="wl-sidebar-link" href="index.html"><i class="bi bi-house" aria-hidden="true"></i>Back to Home</a>
+        <button type="button" class="wl-sidebar-link w-100 border-0 bg-transparent text-start" data-logout><i class="bi bi-box-arrow-right" aria-hidden="true"></i>Logout</button>
+      </div>
+    </aside>
+    <div id="wlSidebarBackdrop" class="wl-sidebar-backdrop" aria-hidden="true"></div>
+
+    <div class="wl-app-main">
+      <header class="wl-topbar">
+        <div class="d-flex align-items-center gap-3">
+          <button id="wlSidebarToggle" class="btn-wl-secondary btn-wl-sm d-lg-none" type="button" aria-label="Open menu" aria-expanded="false">
+            <i class="bi bi-list fs-5" aria-hidden="true"></i>
+          </button>
+          <div>
+            <h1 class="h5 mb-0">Staff Queue Control</h1>
+            <div id="staffSubtitle" class="small text-muted-wl">Loading assignment…</div>
+          </div>
+        </div>
+        <span class="wl-badge wl-badge-neutral" data-socket-status><i class="bi bi-wifi-off" aria-hidden="true"></i> Offline</span>
+      </header>
+
+      <main id="staffMainContent" class="wl-app-content">
+        <div class="wl-card mb-4 py-3">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="staffDeptSelect" class="wl-form-label">Department Queue</label>
+              <select id="staffDeptSelect" class="wl-select"></select>
+            </div>
+            <div class="col-md-6">
+              <label for="staffCounterSelect" class="wl-form-label">Operating Counter</label>
+              <select id="staffCounterSelect" class="wl-select"></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-xl-7">
+            <section class="wl-token-banner mb-4" aria-labelledby="staffCurrentTokenCode">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <div>
+                  <div class="small text-secondary-wl">Currently Called / Serving</div>
+                  <h2 id="staffCurrentTokenCode" class="font-mono-wl fw-bold text-white mb-0" style="font-size: clamp(2.4rem, 5vw, 3.5rem);">—</h2>
+                </div>
+                <div class="text-sm-end">
+                  <span id="staffCurrentStatus" class="wl-badge wl-badge-neutral mb-1">Idle</span>
+                  <div id="staffCurrentTokenMeta" class="small text-secondary-wl">No active token.</div>
+                </div>
+              </div>
+
+              <div class="wl-action-grid">
+                <button id="btnCallNext" type="button" class="btn-wl-cyan btn-wl-sm"><i class="bi bi-megaphone" aria-hidden="true"></i> Call Next</button>
+                <button type="button" class="btn-wl-primary btn-wl-sm" data-token-action="serving"><i class="bi bi-play-fill" aria-hidden="true"></i> Start Service</button>
+                <button type="button" class="btn-wl-secondary btn-wl-sm" data-token-action="completed"><i class="bi bi-check2-circle" aria-hidden="true"></i> Complete Service</button>
+                <button type="button" class="btn-wl-secondary btn-wl-sm" data-token-action="skipped"><i class="bi bi-skip-forward" aria-hidden="true"></i> Skip Token</button>
+                <button type="button" class="btn-wl-danger btn-wl-sm" data-token-action="no_show"><i class="bi bi-person-x" aria-hidden="true"></i> Mark No-Show</button>
+              </div>
+            </section>
+
+            <section id="todaysList" class="wl-card">
+              <h2 class="h5 mb-3">Today's Appointments</h2>
+              <div class="wl-table-wrap">
+                <table class="wl-table">
+                  <thead>
+                    <tr><th scope="col">Token</th><th scope="col">Visitor</th><th scope="col">Service</th><th scope="col">Slot</th><th scope="col">Status</th></tr>
+                  </thead>
+                  <tbody id="staffTodaysBody">
+                    <tr><td colspan="5" class="text-center text-muted-wl py-3">Loading…</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+
+          <div class="col-xl-5">
+            <section class="wl-card mb-4">
+              <div class="d-flex align-items-center gap-3">
+                <div class="wl-avatar wl-avatar-cyan" aria-hidden="true"><i class="bi bi-person-badge"></i></div>
+                <div>
+                  <h2 id="staffProfileName" class="h6 mb-0">Loading…</h2>
+                  <div id="staffProfileMeta" class="small text-muted-wl"></div>
+                </div>
+              </div>
+            </section>
+
+            <section id="waitingQueue" class="wl-card">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h5 mb-0">Waiting Queue</h2>
+                <span id="staffWaitingCount" class="wl-badge wl-badge-violet">0 waiting</span>
+              </div>
+              <div id="staffWaitingList" class="d-grid gap-2">
+                <div class="small text-muted-wl">Loading…</div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="http://localhost:5000/socket.io/socket.io.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/socket.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+  <script src="assets/js/staff.js"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Queue Tracking – WaitLess</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/waitless-mark.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+  <link rel="stylesheet" href="assets/css/queue.css" />
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to queue status</a>
+
+  <header>
+    <nav class="navbar navbar-expand-lg wl-navbar sticky-top" aria-label="Primary navigation">
+      <div class="container">
+        <a class="wl-brand" href="index.html">
+          <img src="assets/images/waitless-mark.svg" alt="" width="34" height="34" />
+          <span>WaitLess<span class="wl-brand-dot">.</span></span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+          <i class="bi bi-list fs-4" aria-hidden="true"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link" href="booking.html">Book</a></li>
+            <li class="nav-item"><a class="nav-link active" href="queue.html">Queue</a></li>
+            <li class="nav-item"><a class="nav-link" href="appointment-history.html">History</a></li>
+          </ul>
+          <a href="dashboard.html" class="btn-wl-secondary btn-wl-sm">Customer Dashboard</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="mainContent" class="py-5">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+        <div>
+          <span class="wl-eyebrow wl-eyebrow-cyan">Real-Time Token Tracking</span>
+          <h1 class="h2 mb-1">Queue Tracking</h1>
+          <p class="text-muted-wl mb-0">Live position and wait time powered by Socket.IO.</p>
+        </div>
+        <span class="wl-badge wl-badge-neutral" data-socket-status>
+          <i class="bi bi-wifi-off" aria-hidden="true"></i> Offline
+        </span>
+      </div>
+
+      <div id="queueMainGrid" class="row g-4">
+        <div class="col-lg-7">
+          <section class="wl-ticket-card" aria-labelledby="ticketHeading">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+              <span id="ticketHeading" class="text-secondary-wl fw-semibold">Your Digital Token</span>
+              <span id="tokenStatusBadge" class="wl-badge wl-badge-neutral">Loading…</span>
+            </div>
+
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+              <div id="activeTokenNumber" class="wl-ticket-number">—</div>
+              <button id="copyTokenBtn" type="button" class="btn-wl-secondary btn-wl-sm">
+                <i class="bi bi-clipboard" aria-hidden="true"></i> Copy Token
+              </button>
+            </div>
+
+            <hr class="wl-ticket-divider" />
+
+            <div class="row g-3 mb-4">
+              <div class="col-sm-4">
+                <div class="wl-card-subtle text-center h-100">
+                  <div class="small text-muted-wl">Current Serving</div>
+                  <div id="currentServingToken" class="fs-3 fw-bold font-mono-wl text-white mt-1">—</div>
+                </div>
+              </div>
+              <div class="col-sm-4">
+                <div class="wl-card-subtle text-center h-100">
+                  <div class="small text-muted-wl">Queue Position</div>
+                  <div id="queuePositionValue" class="fs-3 fw-bold font-mono-wl text-info mt-1">—</div>
+                </div>
+              </div>
+              <div class="col-sm-4">
+                <div class="wl-card-subtle text-center h-100">
+                  <div class="small text-muted-wl">Est. Wait Time</div>
+                  <div id="estimatedWaitValue" class="fs-3 fw-bold font-mono-wl text-white mt-1">—</div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="d-flex justify-content-between small text-secondary-wl mb-2">
+                <span>Queue Progress</span>
+                <span id="queueProgressPct" class="font-mono-wl">0%</span>
+              </div>
+              <div class="wl-progress" style="height: 12px;">
+                <div id="queueProgressBar" class="wl-progress-bar" role="progressbar" style="width: 0%;" aria-label="Queue progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="col-lg-5">
+          <section class="wl-card mb-4" aria-labelledby="apptInfoHeading">
+            <h2 id="apptInfoHeading" class="h5 mb-3">Appointment Information</h2>
+            <dl id="appointmentInfoList" class="row mb-0 small g-2">
+              <dt class="col-12 text-muted-wl">Loading details…</dt>
+            </dl>
+          </section>
+
+          <section class="wl-card" aria-labelledby="timelineHeading">
+            <h2 id="timelineHeading" class="h5 mb-3">Token Status Timeline</h2>
+            <div id="queueTimeline" class="wl-queue-timeline"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="http://localhost:5000/socket.io/socket.io.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/socket.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/queue.js"></script>
+</body>
+</html>

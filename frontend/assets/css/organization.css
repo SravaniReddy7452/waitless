@@ -1,0 +1,54 @@
+/* ============================================================================
+   WAITLESS – ORGANIZATION DETAILS PAGE (organization.html)
+   ============================================================================ */
+
+.wl-org-hero {
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.25) 0%, rgba(16, 22, 44, 0.94) 60%, rgba(6, 182, 212, 0.18) 100%);
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  border-radius: var(--wl-radius-xl);
+  padding: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+.wl-org-emblem {
+  width: 72px;
+  height: 72px;
+  border-radius: var(--wl-radius-lg);
+  background: var(--wl-gradient-brand);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  color: #ffffff;
+  box-shadow: var(--wl-shadow-glow);
+  flex-shrink: 0;
+}
+
+.wl-service-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.15rem;
+  border-radius: var(--wl-radius-md);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--wl-border);
+  transition: border-color var(--wl-transition), background var(--wl-transition);
+}
+
+.wl-service-item:hover {
+  border-color: var(--wl-border-glow);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.wl-hours-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+  font-size: 0.9rem;
+}
+
+.wl-hours-row:last-child {
+  border-bottom: none;
+}
