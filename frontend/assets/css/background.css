@@ -1,0 +1,147 @@
+/* ============================================================================
+   WAITLESS – ELECTRIC WEB ANIMATED BACKGROUND (background.css)
+   Background #020a12 + tsParticles Electric Web + cursor spotlight + ripple.
+   ============================================================================ */
+
+/* Make landing page base & sections transparent so the Electric Web shows through */
+body.has-halo-bg {
+  background-color: #020a12;
+  background-image: none;
+  position: relative;
+}
+
+/* Keep fixed navbar cleanly above scrolled page content */
+body.has-halo-bg > header {
+  position: relative;
+  z-index: 1030;
+}
+
+body.has-halo-bg > main,
+body.has-halo-bg > footer {
+  position: relative;
+  z-index: 2;
+}
+
+body.has-halo-bg .wl-hero,
+body.has-halo-bg .wl-section {
+  background: transparent;
+}
+
+body.has-halo-bg .wl-section-alt {
+  background: rgba(2, 10, 18, 0.28);
+  border-top: 1px solid rgba(34, 211, 238, 0.1);
+  border-bottom: 1px solid rgba(34, 211, 238, 0.1);
+}
+
+body.has-halo-bg .wl-footer {
+  background: rgba(2, 10, 18, 0.5);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Keep cards crisp and readable over the glowing cyan web */
+body.has-halo-bg .wl-card {
+  background: rgba(4, 15, 28, 0.66);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+body.has-halo-bg .wl-card-hover:hover {
+  background: rgba(7, 24, 42, 0.8);
+}
+
+body.has-halo-bg .wl-accordion .accordion-item {
+  background: rgba(4, 15, 28, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+body.has-halo-bg .wl-preview-window {
+  background: rgba(4, 15, 28, 0.78);
+}
+
+body.has-halo-bg .wl-navbar {
+  background: rgba(2, 10, 18, 0.62);
+}
+
+body.has-halo-bg .wl-navbar.is-scrolled {
+  background: rgba(2, 10, 18, 0.9);
+}
+
+/* ============================================================================
+   TSPARTICLES ELECTRIC WEB LAYER
+   ============================================================================ */
+
+#tsparticles {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-color: #020a12;
+  pointer-events: none;
+}
+
+/* Cursor Spotlight */
+.wl-cursor-spotlight {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 420px;
+  height: 420px;
+  margin-left: -210px;
+  margin-top: -210px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(34, 211, 238, 0.16) 0%,
+    rgba(34, 211, 238, 0.06) 38%,
+    transparent 72%
+  );
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(-999px, -999px, 0);
+  transition: opacity 280ms ease;
+  will-change: transform, opacity;
+}
+
+.wl-cursor-spotlight.is-active {
+  opacity: 1;
+}
+
+/* Click Ripple Effect */
+.wl-click-ripple {
+  position: fixed;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  margin-top: -12px;
+  border-radius: 50%;
+  border: 2px solid rgba(34, 211, 238, 0.8);
+  box-shadow:
+    0 0 18px rgba(34, 211, 238, 0.45),
+    inset 0 0 10px rgba(34, 211, 238, 0.25);
+  z-index: 3;
+  pointer-events: none;
+  transform: scale(0.35);
+  opacity: 0.9;
+  animation: wl-ripple-expand 760ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes wl-ripple-expand {
+  0% {
+    transform: scale(0.35);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(7.5);
+    opacity: 0;
+  }
+}
+
+/* Accessibility: honor reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .wl-cursor-spotlight,
+  .wl-click-ripple {
+    display: none !important;
+  }
+}

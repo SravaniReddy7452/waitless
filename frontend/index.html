@@ -1,16 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="WaitLess – Smart Queue and Appointment Management System. Book appointments, receive digital tokens, and track your queue in real time." />
+  <meta name="description"
+    content="WaitLess – Smart Queue and Appointment Management System. Book appointments, receive digital tokens, and track your queue in real time." />
   <title>WaitLess – Skip the Queue. Save Your Time.</title>
   <link rel="icon" type="image/svg+xml" href="assets/images/waitless-mark.svg" />
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet" />
 
   <!-- Bootstrap 5 & Bootstrap Icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
@@ -19,8 +23,10 @@
   <!-- WaitLess Styles -->
   <link rel="stylesheet" href="assets/css/style.css" />
   <link rel="stylesheet" href="assets/css/animations.css" />
+  <link rel="stylesheet" href="assets/css/background.css" />
 </head>
-<body>
+
+<body class="has-halo-bg">
   <a class="skip-link" href="#mainContent">Skip to main content</a>
 
   <!-- A. Navigation Bar -->
@@ -32,7 +38,8 @@
           <span>WaitLess<span class="wl-brand-dot">.</span></span>
         </a>
 
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation menu">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+          aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation menu">
           <i class="bi bi-list fs-4" aria-hidden="true"></i>
         </button>
 
@@ -44,7 +51,8 @@
             <li class="nav-item"><a class="nav-link" href="#organizations">Organizations</a></li>
             <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
           </ul>
-          <div id="navAuthActions" class="d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-2">
+          <div id="navAuthActions"
+            class="d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-2">
             <a href="login.html" class="btn-wl-ghost btn-wl-sm">Login</a>
             <a href="register.html" class="btn-wl-primary btn-wl-sm">Get Started</a>
           </div>
@@ -69,7 +77,8 @@
               <span class="text-gradient">Save Your Time.</span>
             </h1>
             <p class="wl-hero-desc">
-              Book appointments, receive digital tokens, and track your queue in real time. Spend less time waiting and more time doing what matters.
+              Book appointments, receive digital tokens, and track your queue in real time. Spend less time waiting and
+              more time doing what matters.
             </p>
             <div class="d-flex flex-wrap gap-3">
               <a href="register.html" class="btn-wl-primary btn-wl-lg">
@@ -110,7 +119,8 @@
                       <span class="wl-badge wl-badge-success">Socket.IO Live</span>
                     </div>
                     <p class="small text-secondary-wl mb-3">
-                      Book online &rarr; Receive an atomic daily queue token &rarr; Track status &amp; wait time updates in real time.
+                      Book online &rarr; Receive an atomic daily queue token &rarr; Track status &amp; wait time updates
+                      in real time.
                     </p>
                     <div class="wl-progress" role="img" aria-label="Digital token workflow progression">
                       <div class="wl-progress-bar" style="width: 100%;"></div>
@@ -119,17 +129,20 @@
 
                   <div class="d-grid gap-2">
                     <div class="wl-preview-queue-row is-active">
-                      <span class="fw-semibold text-white"><i class="bi bi-calendar-check text-info me-2" aria-hidden="true"></i>Step 1</span>
+                      <span class="fw-semibold text-white"><i class="bi bi-calendar-check text-info me-2"
+                          aria-hidden="true"></i>Step 1</span>
                       <span class="text-secondary-wl">Reserve a live slot</span>
                       <span class="wl-badge wl-badge-cyan">API Connected</span>
                     </div>
                     <div class="wl-preview-queue-row">
-                      <span class="fw-semibold text-white"><i class="bi bi-ticket-perforated text-info me-2" aria-hidden="true"></i>Step 2</span>
+                      <span class="fw-semibold text-white"><i class="bi bi-ticket-perforated text-info me-2"
+                          aria-hidden="true"></i>Step 2</span>
                       <span class="text-secondary-wl">Auto-generated digital token</span>
                       <span class="wl-badge wl-badge-violet">MongoDB</span>
                     </div>
                     <div class="wl-preview-queue-row">
-                      <span class="fw-semibold text-white"><i class="bi bi-broadcast text-info me-2" aria-hidden="true"></i>Step 3</span>
+                      <span class="fw-semibold text-white"><i class="bi bi-broadcast text-info me-2"
+                          aria-hidden="true"></i>Step 3</span>
                       <span class="text-secondary-wl">Instant status notifications</span>
                       <span class="wl-badge wl-badge-success">Real-Time</span>
                     </div>
@@ -148,7 +161,8 @@
         <div class="wl-section-header" data-reveal>
           <span class="wl-eyebrow wl-eyebrow-cyan">Simple 3-Step Flow</span>
           <h2>How WaitLess Works</h2>
-          <p>Go from searching for a service to arriving right when it is your turn — without spending hours in a crowded waiting room.</p>
+          <p>Go from searching for a service to arriving right when it is your turn — without spending hours in a
+            crowded waiting room.</p>
         </div>
 
         <div class="row g-4">
@@ -160,14 +174,16 @@
               </div>
               <h3 class="h5 mb-2">Find an Organization</h3>
               <p class="text-muted-wl mb-0">
-                Browse clinics, banks, government offices, salons, schools, and service centers by category or department.
+                Browse clinics, banks, government offices, salons, schools, and service centers by category or
+                department.
               </p>
             </article>
           </div>
           <div class="col-md-4" data-reveal data-reveal-delay="2">
             <article class="wl-card wl-card-hover h-100">
               <div class="d-flex align-items-center justify-content-between mb-3">
-                <div class="wl-icon-box wl-icon-box-cyan mb-0"><i class="bi bi-calendar2-check" aria-hidden="true"></i></div>
+                <div class="wl-icon-box wl-icon-box-cyan mb-0"><i class="bi bi-calendar2-check" aria-hidden="true"></i>
+                </div>
                 <span class="wl-step-number" aria-hidden="true">2</span>
               </div>
               <h3 class="h5 mb-2">Book an Appointment</h3>
@@ -179,7 +195,8 @@
           <div class="col-md-4" data-reveal data-reveal-delay="3">
             <article class="wl-card wl-card-hover h-100">
               <div class="d-flex align-items-center justify-content-between mb-3">
-                <div class="wl-icon-box wl-icon-box-emerald mb-0"><i class="bi bi-ticket-detailed" aria-hidden="true"></i></div>
+                <div class="wl-icon-box wl-icon-box-emerald mb-0"><i class="bi bi-ticket-detailed"
+                    aria-hidden="true"></i></div>
                 <span class="wl-step-number" aria-hidden="true">3</span>
               </div>
               <h3 class="h5 mb-2">Track Your Digital Token</h3>
@@ -206,42 +223,48 @@
             <article class="wl-card wl-card-hover h-100">
               <div class="wl-icon-box"><i class="bi bi-calendar-event" aria-hidden="true"></i></div>
               <h3 class="h5 mb-2">Smart Appointment Booking</h3>
-              <p class="text-muted-wl mb-0">Select organization, department, service, date, and slot with a clean, guided booking experience.</p>
+              <p class="text-muted-wl mb-0">Select organization, department, service, date, and slot with a clean,
+                guided booking experience.</p>
             </article>
           </div>
           <div class="col-md-6 col-lg-4" data-reveal data-reveal-delay="1">
             <article class="wl-card wl-card-hover h-100">
               <div class="wl-icon-box wl-icon-box-cyan"><i class="bi bi-qr-code" aria-hidden="true"></i></div>
               <h3 class="h5 mb-2">Digital Token Generation</h3>
-              <p class="text-muted-wl mb-0">Eliminate paper slips with clear, unique digital tokens tied directly to each appointment.</p>
+              <p class="text-muted-wl mb-0">Eliminate paper slips with clear, unique digital tokens tied directly to
+                each appointment.</p>
             </article>
           </div>
           <div class="col-md-6 col-lg-4" data-reveal data-reveal-delay="2">
             <article class="wl-card wl-card-hover h-100">
               <div class="wl-icon-box wl-icon-box-emerald"><i class="bi bi-broadcast" aria-hidden="true"></i></div>
               <h3 class="h5 mb-2">Real-Time Queue Tracking</h3>
-              <p class="text-muted-wl mb-0">View the current serving token, your exact position, and queue progress — prepared for live updates.</p>
+              <p class="text-muted-wl mb-0">View the current serving token, your exact position, and queue progress —
+                prepared for live updates.</p>
             </article>
           </div>
           <div class="col-md-6 col-lg-4" data-reveal>
             <article class="wl-card wl-card-hover h-100">
               <div class="wl-icon-box wl-icon-box-amber"><i class="bi bi-hourglass-split" aria-hidden="true"></i></div>
               <h3 class="h5 mb-2">Estimated Waiting Time</h3>
-              <p class="text-muted-wl mb-0">Know roughly how long it will take before your turn so you can plan your arrival confidently.</p>
+              <p class="text-muted-wl mb-0">Know roughly how long it will take before your turn so you can plan your
+                arrival confidently.</p>
             </article>
           </div>
           <div class="col-md-6 col-lg-4" data-reveal data-reveal-delay="1">
             <article class="wl-card wl-card-hover h-100">
               <div class="wl-icon-box wl-icon-box-rose"><i class="bi bi-bell" aria-hidden="true"></i></div>
               <h3 class="h5 mb-2">Instant Notifications</h3>
-              <p class="text-muted-wl mb-0">Stay informed when your appointment is confirmed, rescheduled, or when your token is coming up.</p>
+              <p class="text-muted-wl mb-0">Stay informed when your appointment is confirmed, rescheduled, or when your
+                token is coming up.</p>
             </article>
           </div>
           <div class="col-md-6 col-lg-4" data-reveal data-reveal-delay="2">
             <article class="wl-card wl-card-hover h-100">
               <div class="wl-icon-box wl-icon-box-violet"><i class="bi bi-building-gear" aria-hidden="true"></i></div>
               <h3 class="h5 mb-2">Organization Management</h3>
-              <p class="text-muted-wl mb-0">Manage departments, services, counters, staff assignments, and queue analytics from one hub.</p>
+              <p class="text-muted-wl mb-0">Manage departments, services, counters, staff assignments, and queue
+                analytics from one hub.</p>
             </article>
           </div>
         </div>
@@ -262,48 +285,60 @@
             <article class="wl-card wl-card-hover h-100">
               <div class="wl-icon-box wl-icon-box-rose"><i class="bi bi-hospital" aria-hidden="true"></i></div>
               <h3 class="h5 mb-2">Hospitals and Clinics</h3>
-              <p class="text-muted-wl mb-3">Organize outpatient consultations, diagnostics, and follow-up visits with calmer lobbies.</p>
-              <a href="organization.html" class="small fw-semibold">Explore sample page <i class="bi bi-chevron-right" aria-hidden="true"></i></a>
+              <p class="text-muted-wl mb-3">Organize outpatient consultations, diagnostics, and follow-up visits with
+                calmer lobbies.</p>
+              <a href="organization.html" class="small fw-semibold">Explore sample page <i class="bi bi-chevron-right"
+                  aria-hidden="true"></i></a>
             </article>
           </div>
           <div class="col-sm-6 col-lg-4" data-reveal data-reveal-delay="1">
             <article class="wl-card wl-card-hover h-100">
               <div class="wl-icon-box wl-icon-box-cyan"><i class="bi bi-bank" aria-hidden="true"></i></div>
               <h3 class="h5 mb-2">Banks</h3>
-              <p class="text-muted-wl mb-3">Route account services, KYC updates, and advisory inquiries smoothly to dedicated counters.</p>
-              <a href="dashboard.html" class="small fw-semibold">Browse categories <i class="bi bi-chevron-right" aria-hidden="true"></i></a>
+              <p class="text-muted-wl mb-3">Route account services, KYC updates, and advisory inquiries smoothly to
+                dedicated counters.</p>
+              <a href="dashboard.html" class="small fw-semibold">Browse categories <i class="bi bi-chevron-right"
+                  aria-hidden="true"></i></a>
             </article>
           </div>
           <div class="col-sm-6 col-lg-4" data-reveal data-reveal-delay="2">
             <article class="wl-card wl-card-hover h-100">
               <div class="wl-icon-box wl-icon-box-violet"><i class="bi bi-building" aria-hidden="true"></i></div>
               <h3 class="h5 mb-2">Government Offices</h3>
-              <p class="text-muted-wl mb-3">Streamline permit renewals, document verification, and citizen helpdesk queues transparently.</p>
-              <a href="dashboard.html" class="small fw-semibold">Browse categories <i class="bi bi-chevron-right" aria-hidden="true"></i></a>
+              <p class="text-muted-wl mb-3">Streamline permit renewals, document verification, and citizen helpdesk
+                queues transparently.</p>
+              <a href="dashboard.html" class="small fw-semibold">Browse categories <i class="bi bi-chevron-right"
+                  aria-hidden="true"></i></a>
             </article>
           </div>
           <div class="col-sm-6 col-lg-4" data-reveal>
             <article class="wl-card wl-card-hover h-100">
               <div class="wl-icon-box wl-icon-box-amber"><i class="bi bi-scissors" aria-hidden="true"></i></div>
               <h3 class="h5 mb-2">Salons</h3>
-              <p class="text-muted-wl mb-3">Let clients reserve time slots, check stylist availability, and arrive right on schedule.</p>
-              <a href="dashboard.html" class="small fw-semibold">Browse categories <i class="bi bi-chevron-right" aria-hidden="true"></i></a>
+              <p class="text-muted-wl mb-3">Let clients reserve time slots, check stylist availability, and arrive right
+                on schedule.</p>
+              <a href="dashboard.html" class="small fw-semibold">Browse categories <i class="bi bi-chevron-right"
+                  aria-hidden="true"></i></a>
             </article>
           </div>
           <div class="col-sm-6 col-lg-4" data-reveal data-reveal-delay="1">
             <article class="wl-card wl-card-hover h-100">
               <div class="wl-icon-box wl-icon-box-emerald"><i class="bi bi-mortarboard" aria-hidden="true"></i></div>
               <h3 class="h5 mb-2">Educational Institutions</h3>
-              <p class="text-muted-wl mb-3">Manage admissions desks, counseling slots, and administrative office visits effortlessly.</p>
-              <a href="dashboard.html" class="small fw-semibold">Browse categories <i class="bi bi-chevron-right" aria-hidden="true"></i></a>
+              <p class="text-muted-wl mb-3">Manage admissions desks, counseling slots, and administrative office visits
+                effortlessly.</p>
+              <a href="dashboard.html" class="small fw-semibold">Browse categories <i class="bi bi-chevron-right"
+                  aria-hidden="true"></i></a>
             </article>
           </div>
           <div class="col-sm-6 col-lg-4" data-reveal data-reveal-delay="2">
             <article class="wl-card wl-card-hover h-100">
               <div class="wl-icon-box"><i class="bi bi-grid-1x2" aria-hidden="true"></i></div>
               <h3 class="h5 mb-2">Other Service Centers</h3>
-              <p class="text-muted-wl mb-3">Ideal for repair hubs, utility offices, coworking receptions, and walk-in customer desks.</p>
-              <a href="dashboard.html" class="small fw-semibold">Browse categories <i class="bi bi-chevron-right" aria-hidden="true"></i></a>
+              <p class="text-muted-wl mb-3">Ideal for repair hubs, utility offices, coworking receptions, and walk-in
+                customer desks.</p>
+              <a href="dashboard.html" class="small fw-semibold">Browse categories <i class="bi bi-chevron-right"
+                  aria-hidden="true"></i></a>
             </article>
           </div>
         </div>
@@ -316,7 +351,8 @@
         <div class="wl-section-header" data-reveal>
           <span class="wl-eyebrow">About WaitLess</span>
           <h2>Designed for Every Role</h2>
-          <p>One connected workflow that reduces friction for visitors, simplifies operations for owners, and keeps front-desk teams focused.</p>
+          <p>One connected workflow that reduces friction for visitors, simplifies operations for owners, and keeps
+            front-desk teams focused.</p>
         </div>
 
         <div class="row g-4">
@@ -325,10 +361,14 @@
               <div class="wl-icon-box wl-icon-box-cyan"><i class="bi bi-people" aria-hidden="true"></i></div>
               <h3 class="h4 mb-3">Customers</h3>
               <ul class="wl-check-list mb-4">
-                <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Less waiting in physical lines.</span></li>
-                <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Convenient online appointment booking.</span></li>
-                <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Real-time queue tracking with digital tokens.</span></li>
-                <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Better day-to-day time management.</span></li>
+                <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Less waiting in physical
+                    lines.</span></li>
+                <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Convenient online appointment
+                    booking.</span></li>
+                <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Real-time queue tracking with
+                    digital tokens.</span></li>
+                <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Better day-to-day time
+                    management.</span></li>
               </ul>
               <a href="dashboard.html" class="btn-wl-secondary btn-wl-sm w-100">View Customer Dashboard</a>
             </article>
@@ -338,9 +378,12 @@
               <div class="wl-icon-box wl-icon-box-violet"><i class="bi bi-briefcase" aria-hidden="true"></i></div>
               <h3 class="h4 mb-3">Organization Owners</h3>
               <ul class="wl-check-list mb-4">
-                <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Efficient appointment management.</span></li>
-                <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Better queue organization across counters.</span></li>
-                <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Clear performance analytics and reporting.</span></li>
+                <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Efficient appointment
+                    management.</span></li>
+                <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Better queue organization across
+                    counters.</span></li>
+                <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Clear performance analytics and
+                    reporting.</span></li>
               </ul>
               <a href="organization-dashboard.html" class="btn-wl-secondary btn-wl-sm w-100">View Owner Dashboard</a>
             </article>
@@ -350,9 +393,12 @@
               <div class="wl-icon-box wl-icon-box-emerald"><i class="bi bi-person-badge" aria-hidden="true"></i></div>
               <h3 class="h4 mb-3">Staff</h3>
               <ul class="wl-check-list mb-4">
-                <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Organized queues for each assigned counter.</span></li>
-                <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Easy token calling and status handling.</span></li>
-                <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Improved daily service workflow.</span></li>
+                <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Organized queues for each assigned
+                    counter.</span></li>
+                <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Easy token calling and status
+                    handling.</span></li>
+                <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Improved daily service
+                    workflow.</span></li>
               </ul>
               <a href="staff-dashboard.html" class="btn-wl-secondary btn-wl-sm w-100">View Staff Dashboard</a>
             </article>
@@ -409,7 +455,8 @@
         <div class="wl-section-header" data-reveal>
           <span class="wl-eyebrow">Connected Full-Stack Architecture</span>
           <h2 id="realtimeHeading">Zero Mock Data. Live Updates.</h2>
-          <p>Every appointment, token, queue movement, and notification is backed by Express, MongoDB, and Socket.IO.</p>
+          <p>Every appointment, token, queue movement, and notification is backed by Express, MongoDB, and Socket.IO.
+          </p>
         </div>
 
         <div class="row g-4">
@@ -417,21 +464,25 @@
             <article class="wl-card h-100">
               <div class="wl-icon-box wl-icon-box-cyan"><i class="bi bi-database-check" aria-hidden="true"></i></div>
               <h3 class="h5 mb-2">MongoDB &amp; Mongoose</h3>
-              <p class="text-muted-wl mb-0">Persistent users, organizations, departments, services, counters, appointments, tokens, and complaints.</p>
+              <p class="text-muted-wl mb-0">Persistent users, organizations, departments, services, counters,
+                appointments, tokens, and complaints.</p>
             </article>
           </div>
           <div class="col-md-4" data-reveal data-reveal-delay="1">
             <article class="wl-card h-100">
               <div class="wl-icon-box wl-icon-box-violet"><i class="bi bi-shield-lock" aria-hidden="true"></i></div>
               <h3 class="h5 mb-2">JWT &amp; bcrypt Security</h3>
-              <p class="text-muted-wl mb-0">Hashed passwords, signed session tokens, and strict role-based authorization across all protected routes.</p>
+              <p class="text-muted-wl mb-0">Hashed passwords, signed session tokens, and strict role-based authorization
+                across all protected routes.</p>
             </article>
           </div>
           <div class="col-md-4" data-reveal data-reveal-delay="2">
             <article class="wl-card h-100">
-              <div class="wl-icon-box wl-icon-box-emerald"><i class="bi bi-lightning-charge" aria-hidden="true"></i></div>
+              <div class="wl-icon-box wl-icon-box-emerald"><i class="bi bi-lightning-charge" aria-hidden="true"></i>
+              </div>
               <h3 class="h5 mb-2">Socket.IO Live Sync</h3>
-              <p class="text-muted-wl mb-0">Customers and staff dashboards receive instant updates the moment a token is booked, called, or completed.</p>
+              <p class="text-muted-wl mb-0">Customers and staff dashboards receive instant updates the moment a token is
+                booked, called, or completed.</p>
             </article>
           </div>
         </div>
@@ -452,78 +503,90 @@
             <div class="accordion wl-accordion" id="waitlessFaq">
               <div class="accordion-item">
                 <h3 class="accordion-header">
-                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqOne" aria-expanded="true" aria-controls="faqOne">
+                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqOne"
+                    aria-expanded="true" aria-controls="faqOne">
                     1. What is WaitLess?
                   </button>
                 </h3>
                 <div id="faqOne" class="accordion-collapse collapse show" data-bs-parent="#waitlessFaq">
                   <div class="accordion-body">
-                    WaitLess is a smart queue and appointment management system that connects customers, organizations, and front-desk staff in one workflow to cut unnecessary waiting time.
+                    WaitLess is a smart queue and appointment management system that connects customers, organizations,
+                    and front-desk staff in one workflow to cut unnecessary waiting time.
                   </div>
                 </div>
               </div>
 
               <div class="accordion-item">
                 <h3 class="accordion-header">
-                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqTwo" aria-expanded="false" aria-controls="faqTwo">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#faqTwo" aria-expanded="false" aria-controls="faqTwo">
                     2. How do appointments work?
                   </button>
                 </h3>
                 <div id="faqTwo" class="accordion-collapse collapse" data-bs-parent="#waitlessFaq">
                   <div class="accordion-body">
-                    You pick an organization, select a department and service, choose a convenient date, and reserve an available time slot. Once booked, you receive a digital token for that visit.
+                    You pick an organization, select a department and service, choose a convenient date, and reserve an
+                    available time slot. Once booked, you receive a digital token for that visit.
                   </div>
                 </div>
               </div>
 
               <div class="accordion-item">
                 <h3 class="accordion-header">
-                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqThree" aria-expanded="false" aria-controls="faqThree">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#faqThree" aria-expanded="false" aria-controls="faqThree">
                     3. What is a digital token?
                   </button>
                 </h3>
                 <div id="faqThree" class="accordion-collapse collapse" data-bs-parent="#waitlessFaq">
                   <div class="accordion-body">
-                    A digital token is your electronic queue ticket (for example, <code>A-042</code>). It replaces paper slips and identifies your place in line for your selected service counter.
+                    A digital token is your electronic queue ticket (for example, <code>A-042</code>). It replaces paper
+                    slips and identifies your place in line for your selected service counter.
                   </div>
                 </div>
               </div>
 
               <div class="accordion-item">
                 <h3 class="accordion-header">
-                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqFour" aria-expanded="false" aria-controls="faqFour">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#faqFour" aria-expanded="false" aria-controls="faqFour">
                     4. Can I track my queue?
                   </button>
                 </h3>
                 <div id="faqFour" class="accordion-collapse collapse" data-bs-parent="#waitlessFaq">
                   <div class="accordion-body">
-                    Yes. The Queue Tracking page displays your live digital token, the currently serving token, your position, progress indicator, and estimated waiting time synced in real time via Socket.IO.
+                    Yes. The Queue Tracking page displays your live digital token, the currently serving token, your
+                    position, progress indicator, and estimated waiting time synced in real time via Socket.IO.
                   </div>
                 </div>
               </div>
 
               <div class="accordion-item">
                 <h3 class="accordion-header">
-                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqFive" aria-expanded="false" aria-controls="faqFive">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#faqFive" aria-expanded="false" aria-controls="faqFive">
                     5. Can I cancel an appointment?
                   </button>
                 </h3>
                 <div id="faqFive" class="accordion-collapse collapse" data-bs-parent="#waitlessFaq">
                   <div class="accordion-body">
-                    Yes. Customers can cancel upcoming appointments directly from their Appointment History page, which updates MongoDB and frees up the time slot immediately.
+                    Yes. Customers can cancel upcoming appointments directly from their Appointment History page, which
+                    updates MongoDB and frees up the time slot immediately.
                   </div>
                 </div>
               </div>
 
               <div class="accordion-item">
                 <h3 class="accordion-header">
-                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqSix" aria-expanded="false" aria-controls="faqSix">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#faqSix" aria-expanded="false" aria-controls="faqSix">
                     6. Which organizations can use WaitLess?
                   </button>
                 </h3>
                 <div id="faqSix" class="accordion-collapse collapse" data-bs-parent="#waitlessFaq">
                   <div class="accordion-body">
-                    WaitLess supports hospitals and clinics, banks, government offices, salons, educational institutions, and other service centers that run appointments or walk-in queues.
+                    WaitLess supports hospitals and clinics, banks, government offices, salons, educational
+                    institutions, and other service centers that run appointments or walk-in queues.
                   </div>
                 </div>
               </div>
@@ -540,7 +603,8 @@
           <span class="wl-eyebrow mb-3">Ready to Modernize Waiting?</span>
           <h2 class="mb-3">Make Every Minute Count with WaitLess</h2>
           <p class="mx-auto mb-4" style="max-width: 580px;">
-            Explore the frontend dashboards, preview the guided appointment flow, or start setting up your account interface today.
+            Explore the frontend dashboards, preview the guided appointment flow, or start setting up your account
+            interface today.
           </p>
           <div class="d-flex flex-wrap justify-content-center gap-3">
             <a href="register.html" class="btn-wl-primary btn-wl-lg">
@@ -565,7 +629,8 @@
             <span>WaitLess<span class="wl-brand-dot">.</span></span>
           </a>
           <p class="text-muted-wl small mt-2 mb-3" style="max-width: 340px;">
-            Smart Queue and Appointment Management System designed to help organizations run organized queues and help visitors save valuable time.
+            Smart Queue and Appointment Management System designed to help organizations run organized queues and help
+            visitors save valuable time.
           </p>
           <span class="wl-badge wl-badge-success">Full-Stack Live Edition</span>
         </div>
@@ -596,10 +661,18 @@
         <div class="col-md-4 col-lg-3">
           <h3 class="wl-footer-title">Contact &amp; Legal</h3>
           <ul class="wl-footer-links">
-            <li><a href="#contact" data-info-toast="Contact placeholder — update with your official email before launch."><i class="bi bi-envelope me-2" aria-hidden="true"></i>contact@waitless.example</a></li>
-            <li><a href="#location" data-info-toast="Address placeholder — update with your office address before launch."><i class="bi bi-geo-alt me-2" aria-hidden="true"></i>Address placeholder</a></li>
-            <li><a href="#privacy" data-info-toast="Privacy Policy placeholder — publish legal text before production release.">Privacy Policy</a></li>
-            <li><a href="#terms" data-info-toast="Terms &amp; Conditions placeholder — publish legal text before production release.">Terms &amp; Conditions</a></li>
+            <li><a href="#contact"
+                data-info-toast="Contact placeholder — update with your official email before launch."><i
+                  class="bi bi-envelope me-2" aria-hidden="true"></i>contact@waitless.example</a></li>
+            <li><a href="#location"
+                data-info-toast="Address placeholder — update with your office address before launch."><i
+                  class="bi bi-geo-alt me-2" aria-hidden="true"></i>Address placeholder</a></li>
+            <li><a href="#privacy"
+                data-info-toast="Privacy Policy placeholder — publish legal text before production release.">Privacy
+                Policy</a></li>
+            <li><a href="#terms"
+                data-info-toast="Terms &amp; Conditions placeholder — publish legal text before production release.">Terms
+                &amp; Conditions</a></li>
           </ul>
         </div>
       </div>
@@ -613,8 +686,12 @@
 
   <!-- Bootstrap JS Bundle -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- tsParticles Halo Rings CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
   <!-- WaitLess Scripts -->
   <script src="assets/js/api.js"></script>
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/background.js"></script>
 </body>
+
 </html>
